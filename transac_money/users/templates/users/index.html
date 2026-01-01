@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Transaction Virtuelle</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a, #020617);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        header {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #cbd5f5;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        /* CARDS */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #020617, #020617);
+            border: 1px solid #1e293b;
+            border-radius: 16px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent, rgba(99,102,241,0.15), transparent);
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: #6366f1;
+        }
+
+        .icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        /* CTA */
+        .cta {
+            margin-top: 70px;
+            text-align: center;
+        }
+
+        .cta a {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: 0.3s;
+        }
+
+        a{
+            color:white
+        }
+
+        .cta a:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 40px rgba(99,102,241,0.4);
+        }
+
+        /* FOOTER */
+        footer {
+            margin-top: 80px;
+            padding: 20px;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<header style="position: relative;">
+
+    <!-- NAV -->
+    <nav style="
+        position:absolute;
+        top:20px;
+        right:30px;
+        display:flex;
+        gap:15px;
+    ">
+        <a href="login" class="nav-btn">Connexion</a>
+        <a href="register" class="nav-btn outline">Inscription</a>
+    </nav>
+
+    <h1>Transaction Virtuelle</h1>
+    <p>
+        Une plateforme sécurisée pour gérer des comptes virtuels,
+        effectuer des transactions et appliquer des commissions intelligentes.
+    </p>
+</header>
+
+
+<section class="container">
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">👤</div>
+            <h3>Utilisateurs</h3>
+            <p>
+                Gestion complète des utilisateurs avec statut, sécurité et historique.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💳</div>
+            <h3>Comptes Virtuels</h3>
+            <p>
+                Chaque utilisateur dispose d’un compte virtuel avec solde en temps réel.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔁</div>
+            <h3>Transactions</h3>
+            <p>
+                Transferts rapides, traçables et sécurisés entre comptes virtuels.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🏦</div>
+            <h3>Plateforme</h3>
+            <p>
+                Application automatique des frais de retrait et commissions.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="cta">
+        <a href="#">Accéder à la plateforme</a>
+    </div>
+</section>
+
+<footer>
+    © {{ year|default:2025 }} • Transaction Virtuelle • Sécurité & Performance
+</footer>
+
+</body>
+</html>
