@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Vérification OTP • Transaction Virtuelle</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a, #020617);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .otp-container {
+            width: 100%;
+            max-width: 420px;
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 18px;
+            padding: 40px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        p {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+
+        .otp-input {
+            text-align: center;
+            font-size: 1.5rem;
+            letter-spacing: 10px;
+            padding: 15px;
+            width: 100%;
+            border-radius: 12px;
+            border: 1px solid #1e293b;
+            background: #020617;
+            color: white;
+            outline: none;
+        }
+
+        .otp-input:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 2px rgba(99,102,241,0.25);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            border-radius: 40px;
+            border: none;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .resend {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .resend a {
+            color: #6366f1;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .error {
+            background: #7f1d1d;
+            color: #fecaca;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .brand {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+<div class="otp-container">
+    <h1>Vérification OTP</h1>
+    <p>Entrez le code envoyé à votre email</p>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <input
+            type="text"
+            name="code"
+            maxlength="6"
+            class="otp-input"
+            placeholder="••••••"
+            required
+        >
+        <button type="submit" class="btn">Vérifier</button>
+    </form>
+
+    <div class="resend">
+        Code non reçu ?
+        <a href="#">Renvoyer le code</a>
+    </div>
+
+    <div class="brand">
+        © {{ year|default:2026 }} • Transaction Virtuelle
+    </div>
+</div>
+
+</body>
+</html>
