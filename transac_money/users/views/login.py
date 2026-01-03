@@ -8,8 +8,8 @@ def login_view(request):
         form = AuthenticationForm(request, data=request.POST)
         if form.is_valid():
             user = form.get_user()
-            login(request, user)  # connecter l'utilisateur
-            return redirect('home')  # redirige vers la page d'accueil ou dashboard
+            login(request, user)  
+            return redirect('home')  
         else:
             messages.error(request, "Nom d'utilisateur ou mot de passe incorrect.")
     else:

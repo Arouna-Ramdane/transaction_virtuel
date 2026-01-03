@@ -3,6 +3,8 @@ from .register import register
 from .register_view import RegisterView
 from .login import login_view
 from .otp_view import OTPVerifyView
+from .resend_otp_view import resend_otp_view
+
 
 
 
