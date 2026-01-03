@@ -28,22 +28,22 @@ def OTPVerifyView(request):
             except OTP.DoesNotExist:
                 form.add_error('code', 'Code invalide')
             else:
-                # ⏳ Vérification expiration
+                
                 if timezone.now() > otp.expire_at:
                     otp.is_expire = True
                     otp.save()
                     form.add_error('code', 'Code expiré')
                 else:
-                    # ✅ OTP consommé
+                    
                     otp.is_expire = True
                     otp.save()
 
-                    # ✅ Activation utilisateur
+                    
                     user = User.objects.get(id=user_id)
                     user.is_active = True
                     user.save()
 
-                    # ✅ Création du compte virtuel (si inexistant)
+                    
                     VirtualAccount.objects.get_or_create(
                         user=user,
                         defaults={

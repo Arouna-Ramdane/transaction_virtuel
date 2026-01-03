@@ -15,6 +15,8 @@ class Transaction(TimeStampMixin):
     sender_account = models.ForeignKey(
         VirtualAccount,
         on_delete=models.PROTECT,
+        null=True,
+        blank=True,
         related_name="sent_transactions"
     )
 

@@ -4,6 +4,9 @@ from .views.register_view import RegisterView
 from .views.login import login_view
 from .views.otp_view import OTPVerifyView
 from .views.resend_otp_view import resend_otp_view
+from .views.home import home_view
+from .views.depot_view import depot_wiew
+from .views.transaction import transfer_view
 
 
 
@@ -18,4 +21,7 @@ urlpatterns = [
 	path('login/', login_view, name='login'),
 	path('otp/', OTPVerifyView, name='otp_verify'),
 	path('otp/resend/<int:user_id>/', resend_otp_view, name='resend_otp'),
+	path('home/<int:user_id>', home_view, name='home'),
+	path('transfer', transfer_view, name='transfer'),
+	path('depot/<int:user_id>', depot_wiew, name='depot')
 ]

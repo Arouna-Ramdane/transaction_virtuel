@@ -1,0 +1,16 @@
+{% extends "../layout/base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<form method="post">
+    {% csrf_token %}
+    <label for="{{ form.amount.id_for_label }}">Montant</label>
+    {{ form.amount }}
+    <button type="submit">Enregistrer</button>
+</form>
+
+{% endblock %}
+
+

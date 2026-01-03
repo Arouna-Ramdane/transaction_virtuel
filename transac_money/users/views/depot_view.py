@@ -1,0 +1,56 @@
+from django.shortcuts import render
+from users.forms.depot_form import DepotForm
+from django.http import HttpResponse
+from django.contrib.auth.decorators import login_required
+from users.models.user import User
+from users.models.transaction import Transaction
+
+from users.models.userstatus import UserStatus
+from users.models.type_transaction import TypeTransaction
+from users.models.transaction_status import TransactionStatus
+from users.models.virtual_account import VirtualAccount
+from django.shortcuts import redirect, get_object_or_404
+
+
+
+def depot_wiew(request, user_id):
+    if request.method == 'POST':
+        form = DepotForm(request.POST)
+        if form.is_valid():
+            amount = form.cleaned_data['amount']
+            user = get_object_or_404(User, id=user_id)
+            account = get_object_or_404(VirtualAccount, user=user)
+            
+            if user.status != UserStatus.ACTIVE:
+                raise Exception("Utilisateur inactif")
+
+            if not account.is_active:
+                raise Exception("Compte Suspendu")
+
+            if amount <= 0:
+                raise Exception("Montant invalide")
+
+            
+            
+            transac = Transaction.objects.create(
+                
+                type=TypeTransaction.DEPOSIT,
+                amount=amount,
+                net_amount=amount,
+                status=TransactionStatus.PENDING,
+                receiver_account=account
+            )
+            
+            if transac :
+                account.balance += amount
+                account.save()
+                
+                transac.status = TransactionStatus.SUCCESS
+                transac.save()
+                return redirect('users:home', user_id=user_id)
+                
+    else:
+        form = DepotForm()
+    return render(request, 'users/depot.html', {
+            'form': form,
+        })

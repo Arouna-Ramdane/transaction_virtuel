@@ -6,7 +6,7 @@ from .userstatus import UserStatus
 
 class User(AccountOwner, AbstractUser):
     phone = models.CharField(max_length=20, unique=True)
-    status = models.CharField(max_length=10, choices=UserStatus.choices, default=UserStatus.PENDING)
+    status = models.CharField(max_length=10, choices=UserStatus.choices, default=UserStatus.ACTIVE)
     gender = models.CharField(max_length=10,choices=[
             ("M", "Male"),
             ("F", "Female"),

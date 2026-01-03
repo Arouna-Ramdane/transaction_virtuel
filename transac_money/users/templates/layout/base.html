@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Transaction Virtuelle{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <strong>💳 Transaction Virtuelle</strong>
+
+        <div>
+            {% if user.is_authenticated %}
+                {{ user.email }}
+                <a href="#">Déconnexion</a>
+            {% else %}
+                <a href="{% url 'users:login' %}">Connexion</a>
+                <a href="{% url 'users:register' %}">Inscription</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="container" style="min-height: calc(100vh - 105px);">
+        <!-- SIDEBAR -->
+        {% if user.is_authenticated %}
+        <div class="sidebar">
+            <a href="{% url 'users:home' user.id%}">Accueil</a>
+            <a href="#">Mon compte</a>
+            <a href="{% url 'users:depot' user.id %}">Dépôt</a>
+            <a href="#">Retrait</a>
+            <a href="{% url 'users:transfer'%}">Transactions</a>
+        </div>
+        {% endif %}
+
+        <!-- CONTENT -->
+        <div class="content">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+<div class="footer">
+    © {{ year|default:2026 }} • Transaction Virtuelle — Sécurisé par OTP
+</div>
+
+
+</body>
+</html>

@@ -9,7 +9,7 @@ def login_view(request):
         if form.is_valid():
             user = form.get_user()
             login(request, user)  
-            return redirect('home')  
+            return redirect('users:home', user_id=user.id)  
         else:
             messages.error(request, "Nom d'utilisateur ou mot de passe incorrect.")
     else:
