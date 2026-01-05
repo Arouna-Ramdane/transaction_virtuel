@@ -4,6 +4,15 @@
 
 {% block content %}
 
-{{account.balance}}
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert {{ message.tags }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+
+<p>Solde actuel : <strong>{{ account.balance }}</strong></p>
 
 {% endblock %}

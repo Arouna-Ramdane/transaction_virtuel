@@ -1,3 +1,4 @@
+from django.contrib import messages
 from django.shortcuts import render
 from users.forms.depot_form import DepotForm
 from django.http import HttpResponse
@@ -22,13 +23,16 @@ def depot_wiew(request, user_id):
             account = get_object_or_404(VirtualAccount, user=user)
             
             if user.status != UserStatus.ACTIVE:
-                raise Exception("Utilisateur inactif")
+                messages.error(request, "Utilisateur inactif")
+                return redirect('users:home', user_id=user_id)
 
             if not account.is_active:
-                raise Exception("Compte Suspendu")
+                messages.error(request, "Compte Suspendu")
+                return redirect('users:home', user_id=user_id)
 
             if amount <= 0:
-                raise Exception("Montant invalide")
+                messages.error(request, "Montant invalide")
+                return redirect('users:home', user_id=user_id)
 
             
             
@@ -47,6 +51,7 @@ def depot_wiew(request, user_id):
                 
                 transac.status = TransactionStatus.SUCCESS
                 transac.save()
+                messages.success(request, f"Dépot de {amount} effectué avec succès")
                 return redirect('users:home', user_id=user_id)
                 
     else:

@@ -6,15 +6,28 @@
 
 <form method="post">
     {% csrf_token %}
-    <label for="{{ form.amount.id_for_label }}">Montant</label>
-    {{ form.amount }} <br/>
 
+    <!-- Montant -->
+    <label for="{{ form.amount.id_for_label }}">Montant</label><br>
+    {{ form.amount }}<br>
+    {% if form.amount.errors %}
+        <div style="color: red;">
+            {{ form.amount.errors }}
+        </div>
+    {% endif %}
+    <br>
 
-    <label for="{{ form.amount.id_for_label }}">phone</label>
-    {{ form.phone }}
+    <!-- Téléphone -->
+    <label for="{{ form.phone.id_for_label }}">Téléphone</label><br>
+    {{ form.phone }}<br>
+    {% if form.phone.errors %}
+        <div style="color: red;">
+            {{ form.phone.errors }}
+        </div>
+    {% endif %}
+    <br>
+
     <button type="submit">Enregistrer</button>
 </form>
 
 {% endblock %}
-
-

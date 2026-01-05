@@ -1,5 +1,5 @@
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.db import transaction
 from django.core.exceptions import ValidationError
@@ -11,6 +11,11 @@ from users.models.type_transaction import TypeTransaction
 from users.models.transaction_status import TransactionStatus
 
 
+
+from users.models.user import User
+
+
+
 @login_required
 def transfer_view(request):
     sender_account = request.user.virtualaccount
@@ -20,6 +25,7 @@ def transfer_view(request):
         if form.is_valid():
             phone = form.cleaned_data['phone']
             amount = form.cleaned_data['amount']
+            user_id= request.user.id
 
             if sender_account.balance < amount:
                 messages.error(request, "Solde insuffisant")
@@ -56,7 +62,7 @@ def transfer_view(request):
                     )
 
                 messages.success(request, "Transfert effectué avec succès")
-                return redirect('users:home')
+                return redirect('users:home', user_id=user_id)
 
             except Exception:
                 messages.error(request, "Erreur lors du transfert")

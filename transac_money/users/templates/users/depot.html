@@ -7,7 +7,11 @@
 <form method="post">
     {% csrf_token %}
     <label for="{{ form.amount.id_for_label }}">Montant</label>
-    {{ form.amount }}
+    {{ form.amount }}<br> 
+    {% for error in form.amount.errors %} 
+    <div style="color: red; font-size: 14px;"> 
+        {{ error }} 
+    </div> {% endfor %} <br>
     <button type="submit">Enregistrer</button>
 </form>
 
