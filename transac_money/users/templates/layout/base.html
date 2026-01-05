@@ -44,7 +44,7 @@
             <a href="{% url 'users:home' user.id%}">Accueil</a>
             <a href="#">Mon compte</a>
             <a href="{% url 'users:depot' user.id %}">Dépôt</a>
-            <a href="#">Retrait</a>
+            <a href="{% url 'users:retrais' %}">Retrait</a>
             <a href="{% url 'users:transfer'%}">Transactions</a>
         </div>
         {% endif %}
