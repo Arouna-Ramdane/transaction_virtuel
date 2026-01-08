@@ -54,7 +54,7 @@ def OTPVerifyView(request):
 
                     # Nettoyage session
                     del request.session['otp_user_id']
-
+                    print("rrrrrrrrrrrrrrrrr")
                     return redirect('users:login')
     else:
         form = OTPForm()

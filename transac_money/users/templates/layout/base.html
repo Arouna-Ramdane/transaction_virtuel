@@ -1,9 +1,12 @@
+{% load static tailwind_tags %}
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <title>{% block title %}Transaction Virtuelle{% endblock %}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% tailwind_css %}
     <style>
         .alert.success {
     color: green;
@@ -23,16 +26,16 @@
 <body>
 
     <!-- NAVBAR -->
-    <div class="navbar">
+    <div class="justify-between flex">
         <strong>💳 Transaction Virtuelle</strong>
 
         <div>
             {% if user.is_authenticated %}
                 {{ user.email }}
-                <a href="#">Déconnexion</a>
+                <a class="link link-primary" href="{% url 'users:logout' %}">Déconnexion</a>
             {% else %}
-                <a href="{% url 'users:login' %}">Connexion</a>
-                <a href="{% url 'users:register' %}">Inscription</a>
+                <a class="link link-primary" href="{% url 'users:login' %}">Connexion</a>
+                <a class="link link-primary" href="{% url 'users:register' %}">Inscription</a>
             {% endif %}
         </div>
     </div>
@@ -41,22 +44,22 @@
         <!-- SIDEBAR -->
         {% if user.is_authenticated %}
         <div class="sidebar">
-            <a href="{% url 'users:home' user.id%}">Accueil</a>
-            <a href="#">Mon compte</a>
-            <a href="{% url 'users:depot' user.id %}">Dépôt</a>
-            <a href="{% url 'users:retrais' %}">Retrait</a>
-            <a href="{% url 'users:transfer'%}">Transactions</a>
+            <a class="link link-primary" href="{% url 'users:home' user.id%}">Accueil</a>
+            <a class="link link-primary" href="#">Mon compte</a>
+            <a class="link link-primary" href="{% url 'users:depot' user.id %}">Dépôt</a>
+            <a class="link link-primary" href="{% url 'users:retrais' %}">Retrait</a>
+            <a class="link link-primary" href="{% url 'users:transfer'%}">Transactions</a>
         </div>
         {% endif %}
 
         <!-- CONTENT -->
-        <div class="content">
+        <div class="bg-gray-200">
             {% block content %}{% endblock %}
         </div>
     </div>
 
     <!-- FOOTER -->
-<div class="footer">
+<div class="bg-red-900">
     © {{ year|default:2026 }} • Transaction Virtuelle — Sécurisé par OTP
 </div>
 

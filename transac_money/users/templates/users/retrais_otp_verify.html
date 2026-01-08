@@ -1,0 +1,38 @@
+{% extends "../layout/base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+    <div class="otp-container">
+    <h1>Vérification OTP</h1>
+    <p>Entrez le code envoyé à votre email</p>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <input
+            type="text"
+            name="code"
+            maxlength="6"
+            class="otp-input"
+            placeholder="******"
+            required
+        >
+        <button type="submit" class="btn">Vérifier</button>
+    </form>
+
+    <div class="resend">
+        Code non reçu ?
+        <a href="{% url 'users:retrais_resend_otp' user_id %}">Renvoyer le code</a>
+    </div>
+
+    <div class="brand">
+        © {{ year|default:2026 }} • Transaction Virtuelle
+    </div>
+</div>
+{% endblock %}
+
+
